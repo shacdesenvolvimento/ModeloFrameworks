@@ -1,10 +1,11 @@
 <?php
 
 namespace App;
+use MF\Init\Bootstrap;
 
-class Route{
-
-    public function initRoutes(){
+class Route extends Bootstrap{
+    //constroi array e no final envia para o atributo routes
+    protected function initRoutes(){
         $routes['home']= [
                 'route'=>'/',
                 'controller'=>'indexController',
@@ -15,9 +16,8 @@ class Route{
                 'controller'=>'indexController',
                 'action'=> 'sobreNos'
         ];
+        $this->setRoutes($routes);
     }
-    public function getUrl(){
-        $path= parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);  
-        return $path;
-    }
+
+   
 }
